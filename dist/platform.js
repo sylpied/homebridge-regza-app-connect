@@ -75,12 +75,30 @@ class RegzaPlatform {
         if (!shouldScheduleLinkedRecorderPowerOff(previous, active)) {
             return;
         }
-        const timers = (this.linkedRecorderPowerOffHandlers.get(ip) ?? []).map(({ delayMs, handler }) => setTimeout(() => {
-            void handler().catch(error => {
-                this.log.warn(`Unable to align linked recorder power after TV ${ip} turned OFF: ` +
-                    `${error instanceof Error ? error.message : String(error)}`);
-            });
-        }, delayMs));
+        this.scheduleLinkedRecorderPowerOff(ip);
+    }
+    scheduleLinkedRecorderPowerOff(ip) {
+        for (const timer of this.linkedRecorderPowerOffTimers.get(ip) ?? []) {
+            clearTimeout(timer);
+        }
+        const timers = (this.linkedRecorderPowerOffHandlers.get(ip) ?? []).map(({ delayMs, handler }) => {
+            const timer = setTimeout(() => {
+                const remaining = (this.linkedRecorderPowerOffTimers.get(ip) ?? [])
+                    .filter(candidate => candidate !== timer);
+                if (remaining.length > 0) {
+                    this.linkedRecorderPowerOffTimers.set(ip, remaining);
+                }
+                else {
+                    this.linkedRecorderPowerOffTimers.delete(ip);
+                }
+                void handler().catch(error => {
+                    this.log.warn(`Unable to align linked recorder power after TV ${ip} turned OFF: ` +
+                        `${error instanceof Error ? error.message : String(error)}`);
+                });
+            }, delayMs);
+            timer.unref();
+            return timer;
+        });
         if (timers.length > 0) {
             this.linkedRecorderPowerOffTimers.set(ip, timers);
         }

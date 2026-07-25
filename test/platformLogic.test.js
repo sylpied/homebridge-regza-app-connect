@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const {
+  RegzaPlatform,
   getDeviceIdentity,
   getEffectiveModel,
   migrateDefaultInputNames,
@@ -47,6 +48,24 @@ test('linked recorder OFF alignment runs only for a confirmed TV ON-to-OFF trans
   assert.equal(shouldScheduleLinkedRecorderPowerOff(false, false), false);
   assert.equal(shouldScheduleLinkedRecorderPowerOff(undefined, false), false);
   assert.equal(shouldScheduleLinkedRecorderPowerOff(true, true), false);
+});
+
+test('explicit HomeKit TV OFF scheduling does not require a previous confirmed ON state', async () => {
+  const platform = Object.create(RegzaPlatform.prototype);
+  platform.linkedRecorderPowerOffHandlers = new Map();
+  platform.linkedRecorderPowerOffTimers = new Map();
+  platform.log = { warn: () => undefined };
+
+  let calls = 0;
+  platform.registerLinkedRecorderPowerOff('192.0.2.10', 0, async () => {
+    calls += 1;
+  });
+
+  platform.scheduleLinkedRecorderPowerOff('192.0.2.10');
+  platform.scheduleLinkedRecorderPowerOff('192.0.2.10');
+  await new Promise(resolve => setTimeout(resolve, 10));
+
+  assert.equal(calls, 1);
 });
 
 test('recorder OFF normalization continues only while its linked TV remains confirmed OFF', () => {

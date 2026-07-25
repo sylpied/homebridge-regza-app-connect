@@ -235,6 +235,7 @@ export class RegzaClient {
           throw new Error(
             `REGZA power probe failed and mute restoration also failed: ` +
             `${this.describeError(error)}; restore=${this.describeError(restoreError)}`,
+            { cause: restoreError },
           );
         }
       }
@@ -254,7 +255,7 @@ export class RegzaClient {
     try {
       return JSON.parse(response.body) as T;
     } catch (error) {
-      throw new Error(`REGZA returned invalid JSON for ${path}: ${this.describeError(error)}`);
+      throw new Error(`REGZA returned invalid JSON for ${path}: ${this.describeError(error)}`, { cause: error });
     }
   }
 

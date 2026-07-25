@@ -391,6 +391,11 @@ export class RegzaTvAccessory {
       this.endNavigationMode();
     }
     this.updatePowerState(shouldBeActive, true);
+    if (!shouldBeActive) {
+      // A HomeKit OFF request is explicit user intent. Schedule linked recorder
+      // convergence even if the platform did not previously confirm TV ON.
+      this.platform.scheduleLinkedRecorderPowerOff(this.device.ip);
+    }
     this.recordUserOperation();
 
   }

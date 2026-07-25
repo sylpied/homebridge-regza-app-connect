@@ -16,6 +16,7 @@ export declare class RegzaPlatform implements DynamicPlatformPlugin {
     private readonly linkedRecorderPowerOffHandlers;
     private readonly linkedRecorderPowerOffTimers;
     updateDevicePowerState(ip: string, active: boolean): void;
+    scheduleLinkedRecorderPowerOff(ip: string): void;
     getDevicePowerState(ip: string): boolean | undefined;
     registerLinkedRecorderPowerOff(tvIp: string, delaySeconds: number, handler: () => Promise<void>): void;
     constructor(log: Logging, config: RegzaPlatformConfig, api: API);
