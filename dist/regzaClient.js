@@ -163,7 +163,7 @@ class RegzaClient {
                 }
                 catch (restoreError) {
                     throw new Error(`REGZA power probe failed and mute restoration also failed: ` +
-                        `${this.describeError(error)}; restore=${this.describeError(restoreError)}`);
+                        `${this.describeError(error)}; restore=${this.describeError(restoreError)}`, { cause: restoreError });
                 }
             }
             throw error;
@@ -181,7 +181,7 @@ class RegzaClient {
             return JSON.parse(response.body);
         }
         catch (error) {
-            throw new Error(`REGZA returned invalid JSON for ${path}: ${this.describeError(error)}`);
+            throw new Error(`REGZA returned invalid JSON for ${path}: ${this.describeError(error)}`, { cause: error });
         }
     }
     async requestWithDigest(path) {

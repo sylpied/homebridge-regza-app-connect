@@ -1,11 +1,18 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-rc.1
 
 - Moved program-guide/Start Menu opening from the first Select press to the HomeKit Information button; Select now always sends the normal Enter command.
 - Play/Pause now sends the normal alternating Pause/Play command followed by a configurable companion color key after a configurable delay.
 - Verified profiles default the companion key to Blue on 55J10X and Green on DBR-M590, allowing date selection without inferring nested guide/menu state.
 - Added Homebridge UI controls, model defaults, key mappings, tests, and bilingual documentation for the new remote behavior.
+- Fixed linked DBR OFF alignment so an explicit HomeKit TV-OFF request always schedules the configured `46` → delay → `12` convergence sequence, even when the plugin did not previously confirm the TV as ON.
+- Updated ESLint and TypeScript-ESLint to audited compatible releases and removed all reported dependency vulnerabilities.
+- Simplified the test script to avoid nested npm processes and added regression coverage for explicit linked-recorder OFF scheduling.
+- Restricted the declared Node.js runtime support to current Homebridge-supported LTS lines (Node 22 and 24), excluding the not-yet-supported Node 26 line.
+- Aligned the standard config schema with runtime/custom-UI validation by requiring Digest username and password.
+- Disabled stale translation caching in the custom settings UI so updated Japanese and English text appears immediately after plugin updates.
+- Added GitHub Actions verification on Node.js 22 and 24 for clean install, tests, lint, and package dry-run.
 
 ## 0.8.6
 

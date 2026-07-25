@@ -33,7 +33,9 @@
           "title": "REGZA Device",
           "required": [
             "name",
-            "ip"
+            "ip",
+            "username",
+            "password"
           ],
           "properties": {
             "name": {
@@ -225,7 +227,7 @@
               "title": "Power OFF the Recorder when the Linked TV Turns OFF",
               "type": "boolean",
               "default": true,
-              "description": "DBR-M590 only. Runs recorder OFF normalization only after a confirmed linked-TV ON-to-OFF transition."
+              "description": "DBR-M590 only. Runs recorder OFF normalization after an explicit HomeKit TV-OFF request or a confirmed linked-TV ON-to-OFF transition."
             },
             "recorderLinkedTvIp": {
               "title": "Linked TV IP Address",
@@ -246,7 +248,7 @@
               "default": 5,
               "minimum": 0,
               "maximum": 30,
-              "description": "DBR-M590 only. After a confirmed linked-TV ON-to-OFF transition, waits this long before starting recorder OFF normalization. The action is cancelled if the TV turns ON again."
+              "description": "DBR-M590 only. After an explicit HomeKit TV-OFF request or a confirmed linked-TV ON-to-OFF transition, waits this long before starting recorder OFF normalization. The action is cancelled if the TV turns ON again."
             },
             "requestTimeoutMs": {
               "title": "Request Timeout Milliseconds",
