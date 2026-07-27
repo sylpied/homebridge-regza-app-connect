@@ -1,6 +1,6 @@
 {
   "name": "homebridge-regza-app-connect",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Homebridge plugin for controlling REGZA TVs and compatible Toshiba recorders.",
   "license": "MIT",
   "main": "dist/index.js",
@@ -38,7 +38,8 @@
     "clean": "rimraf dist",
     "lint": "eslint src/**/*.ts",
     "test": "tsc && node --test test/*.test.js",
-    "prepack": "npm run clean && npm run build",
+    "verify:build": "node scripts/verify-build.mjs",
+    "prepack": "npm run build && npm run verify:build",
     "publish:dry-run": "npm publish --dry-run"
   },
   "dependencies": {

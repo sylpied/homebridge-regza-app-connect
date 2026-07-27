@@ -200,7 +200,7 @@
     });
   };
   const render = () => {
-    byId('page-title').textContent = t('pageTitle'); byId('page-description').textContent = t('pageDescription'); byId('ui-language').value = config.uiLanguage;
+    byId('page-title').textContent = t('pageTitle'); byId('page-description').textContent = t('pageDescription'); byId('pairing-notice').textContent = t('pairingNotice'); byId('ui-language').value = config.uiLanguage;
     byId('devices').innerHTML = config.devices.map(renderDevice).join('');
     config.devices.forEach(bindDevice);
     byId('add-device').textContent = t('addTv'); byId('global-summary').textContent = t('global'); byId('debug-label').textContent = t('debug'); byId('debug').checked = Boolean(config.debug);
