@@ -40,4 +40,4 @@ jobs:
         run: npm run lint
 
       - name: Verify package contents
-        run: npm publish --dry-run --tag rc
+        run: npm pack --dry-run
