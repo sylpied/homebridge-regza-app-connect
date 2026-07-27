@@ -2,7 +2,7 @@
 
 ## 1.0.3
 
-- Clarified in Plugin Config that neither the main nor Child Bridge accessory should be paired with Home.app; only the standalone TV/DBR accessories should be paired.
+- Clarified in Plugin Config that users should pair the standalone accessories shown under their configured TV/DBR names, not the advertised `Homebridge Regza App Connect` bridge.
 - Added direct README section references to the Plugin Config notice and updated the pairing documentation for v1.0.3.
 
 ## 1.0.2
