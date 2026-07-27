@@ -35,9 +35,9 @@ Verified TV and recorder profiles are published as **standalone HomeKit Televisi
 
 ### Do not pair the REGZA App Connect bridge
 
-Apple Home may show a `Homebridge Regza App Connect` bridge alongside accessories named after the configured devices (for example, `REGZA 55J10X` and `DBR-M590`). With the verified v1.0.3 profiles, **pair each TV/recorder accessory shown under its configured device name, and do not pair the `Homebridge Regza App Connect` bridge**. The bridge does not need to be paired first.
+Apple Home may show a `Homebridge Regza App Connect` bridge, a Child Bridge for this plugin, and accessories named after the configured devices (for example, `REGZA 55J10X` and `DBR-M590`). With the verified v1.0.3 profiles, **pair each TV/recorder accessory shown under its configured device name, and do not pair the `Homebridge Regza App Connect` bridge or this plugin's Child Bridge**. Neither bridge needs to be paired first.
 
-Homebridge UI's **Child Bridge** option is an optional process-isolation feature. Whether it is enabled or disabled, the pairing targets for this plugin are the separately advertised accessories named after each configured TV or recorder. The Homebridge or Child Bridge process must remain running in the background, but the advertised `Homebridge Regza App Connect` bridge is not paired. You do not need to remove a normal Homebridge bridge that is already paired for other accessories.
+Homebridge UI's **Child Bridge** option is an optional process-isolation feature. Whether it is enabled or disabled, the pairing targets for this plugin are the separately advertised accessories named after each configured TV or recorder. The Homebridge or Child Bridge **process must remain running in the background, but its bridge is not paired with Apple Home**. You do not need to remove a normal Homebridge bridge that is already paired for other accessories.
 
 If an accessory does not appear, place the iPhone/iPad and Homebridge on the same LAN and check the Homebridge log for successful publication. If the device was paired before, check for an old pairing in both the Home app and Homebridge cache. DBR-M590 uses its IP address for HomeKit identity so adding or clearing its optional MAC address does not create another accessory.
 
