@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Fixed the npm package missing the compiled `dist` directory, which prevented Homebridge from loading the plugin and starting its child bridge.
+- Stopped deleting the tracked build output during packaging and added mandatory pre-publish verification, so publishing fails instead of producing a package without `dist/index.js` or `dist/index.d.ts`.
+
 ## 1.0.0
 
 - Promoted `1.0.0-rc.1` to the first stable release after successful real-world validation with REGZA 55J10X and DBR-M590.
