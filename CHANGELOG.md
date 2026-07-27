@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Added a prominent notice at the top of Plugin Config explaining that Home.app should pair the standalone TV/DBR accessory, not the `Homebridge Regza App Connect` bridge.
+- Added the same pairing guidance to both Japanese and English custom-UI translations.
+
 ## 1.0.1
 
 - Fixed the npm package missing the compiled `dist` directory, which prevented Homebridge from loading the plugin and starting its child bridge.
