@@ -1,6 +1,9 @@
 # Changelog
 
-## 1.0.0-rc.1
+## 1.0.0
+
+- Promoted `1.0.0-rc.1` to the first stable release after successful real-world validation with REGZA 55J10X and DBR-M590.
+- No runtime behavior was changed after the release candidate.
 
 - Moved program-guide/Start Menu opening from the first Select press to the HomeKit Information button; Select now always sends the normal Enter command.
 - Play/Pause now sends the normal alternating Pause/Play command followed by a configurable companion color key after a configurable delay.
