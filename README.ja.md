@@ -35,9 +35,9 @@ Appleのリモコンで複数機器を正しく選択できるよう、55J10Xと
 
 ### REGZA App Connectブリッジは追加しません
 
-Homeアプリの候補に`Homebridge Regza App Connect`というブリッジと、TV／DBR本体の両方が表示されることがあります。v1.0.3の確認済みプロファイルでは、**ブリッジはHome.appへ追加せず、TV／DBR本体だけを追加してください**。ブリッジを先に追加する必要もありません。
+Homeアプリの候補に、`Homebridge Regza App Connect`というブリッジと、設定した機器名（例：`REGZA 55J10X`、`DBR-M590`）のアクセサリが表示されることがあります。v1.0.3の確認済みプロファイルでは、**設定した機器名で表示されるTV／DBRアクセサリを1台ずつ追加し、`Homebridge Regza App Connect`ブリッジは追加しないでください**。ブリッジを先に追加する必要もありません。
 
-Homebridge UIの「Child Bridge」は、プラグインプロセスを分離して運用するための任意機能です。有効でも無効でも、Home.appへペアリングする対象は独立表示されたTV／DBRです。Homebridge本体またはChild Bridgeはバックグラウンドで動作する必要がありますが、それ自体をHome.appへ登録する必要はありません。
+Homebridge UIの「Child Bridge」は、プラグインプロセスを分離して運用するための任意機能です。有効でも無効でも、このプラグインについてHome.appへ追加する対象は、設定した機器名で独立表示されるTV／DBRアクセサリです。HomebridgeまたはChild Bridgeのプロセスはバックグラウンドで動作する必要がありますが、追加候補の`Homebridge Regza App Connect`ブリッジは登録しません。ほかのアクセサリ用に登録済みの通常のHomebridgeブリッジを削除する必要はありません。
 
 候補が表示されない場合は、iPhone/iPadとHomebridgeを同じLANへ接続し、Homebridgeログで機器の公開成功を確認してください。以前同じ機器を登録したことがある場合は、Home.appとHomebridgeのキャッシュに古いペアリングが残っていないか確認します。MACアドレスの変更で別アクセサリを増やさないため、DBR-M590はIPアドレスを識別子として使用します。
 
