@@ -16,7 +16,7 @@ REGZA App Connect / TV Web Interface を使って、HomeKit から REGZA を操�
 - HomeKitリモコンのナビゲーションモード
 - REGZA 55J10Xで実機検証済み
 
-Appleのリモコンで複数機器を正しく選択できるよう、55J10XとDBR-M590はそれぞれ独立したHomeKit Televisionアクセサリとして公開します。初回またはv0.8.0への移行時は、Homeアプリの「アクセサリを追加」からTVとDBRを個別に追加してください。
+Appleのリモコンで複数機器を正しく選択できるよう、55J10XとDBR-M590はそれぞれ独立したHomeKit Televisionアクセサリとして公開します。初回またはv1.0.3への移行時は、Homeアプリの「アクセサリを追加」からTVとDBRを個別に追加してください。
 
 ## インストールとHome.appへの追加
 
@@ -35,7 +35,7 @@ Appleのリモコンで複数機器を正しく選択できるよう、55J10Xと
 
 ### REGZA App Connectブリッジは追加しません
 
-Homeアプリの候補に`Homebridge Regza App Connect`というブリッジと、TV／DBR本体の両方が表示されることがあります。v0.8.0の確認済みプロファイルでは、**ブリッジはHome.appへ追加せず、TV／DBR本体だけを追加してください**。ブリッジを先に追加する必要もありません。
+Homeアプリの候補に`Homebridge Regza App Connect`というブリッジと、TV／DBR本体の両方が表示されることがあります。v1.0.3の確認済みプロファイルでは、**ブリッジはHome.appへ追加せず、TV／DBR本体だけを追加してください**。ブリッジを先に追加する必要もありません。
 
 Homebridge UIの「Child Bridge」は、プラグインプロセスを分離して運用するための任意機能です。有効でも無効でも、Home.appへペアリングする対象は独立表示されたTV／DBRです。Homebridge本体またはChild Bridgeはバックグラウンドで動作する必要がありますが、それ自体をHome.appへ登録する必要はありません。
 

@@ -16,7 +16,7 @@ Homebridge dynamic platform plugin for Toshiba/TVS REGZA TVs using REGZA App Con
 - Stateful HomeKit remote navigation mode
 - Verified on REGZA 55J10X
 
-The verified 55J10X and DBR-M590 profiles are published as separate HomeKit Television accessories so Apple Home Remote can identify and select both. Add each accessory once in the Home app after installing or migrating to v0.8.0.
+The verified 55J10X and DBR-M590 profiles are published as separate HomeKit Television accessories so Apple Home Remote can identify and select both. Add each accessory once in the Home app after installing or migrating to v1.0.3.
 
 ## Installation and Home app pairing
 
@@ -35,7 +35,7 @@ Verified TV and recorder profiles are published as **standalone HomeKit Televisi
 
 ### Do not pair the REGZA App Connect bridge
 
-Apple Home may show a `Homebridge Regza App Connect` bridge alongside the individual TV/recorder accessories. With the verified v0.8.0 profiles, **do not pair that bridge; pair only the individually advertised TV and recorder accessories**. The bridge does not need to be paired first.
+Apple Home may show a `Homebridge Regza App Connect` bridge alongside the individual TV/recorder accessories. With the verified v1.0.3 profiles, **do not pair that bridge; pair only the individually advertised TV and recorder accessories**. The bridge does not need to be paired first.
 
 Homebridge UI's **Child Bridge** option is an optional process-isolation feature. Whether it is enabled or disabled, the Home app pairing targets remain the separately advertised TV and recorder accessories. Homebridge or its Child Bridge must remain running in the background, but the bridge itself does not need to be registered in the Home app.
 
